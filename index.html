@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zama FHE Number Puzzle 🔢</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    .equation {
+      font-size: 2.5rem;
+      margin: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff758c;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff7eb3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔢 Zama FHE Puzzle — Decrypt the Number!</h1>
+  <p class="equation">(3 ⊕ 2) ⊕ 5 = ?</p>
+  <p>Hint: In FHE, operations happen on encrypted data without revealing it.</p>
+
+  <input type="number" id="answer" placeholder="Enter your guess...">
+  <button onclick="checkAnswer()">Submit</button>
+
+  <div class="result" id="result"></div>
+
+  <footer>🧠 Zama FHE Challenge #3 — Learn & Play with Privacy 🔐</footer>
+
+  <script>
+    function checkAnswer() {
+      const user = document.getElementById("answer").value.trim();
+      const correct = "6";
+      const result = document.getElementById("result");
+
+      if (user === "") {
+        result.innerHTML = "🕵️ Type your guess first!";
+      } else if (user === correct) {
+        result.innerHTML = "✅ Correct! Decrypted result is <b>6</b> 🔓";
+      } else {
+        result.innerHTML = "❌ Not quite! Try again — remember FHE logic 😉";
+      }
+    }
+  </script>
+
+</body>
+</html>
